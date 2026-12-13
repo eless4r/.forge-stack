@@ -10,6 +10,7 @@
   "license": "MIT",
   "keywords": ["engineering", "skills", "forge", "proof", "principles"],
   "skills": [
-    "./skills/graycode"
+    "./skills/graycode",
+    "./skills/temperature"
   ]
 }
