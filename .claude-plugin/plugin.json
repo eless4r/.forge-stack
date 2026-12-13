@@ -11,6 +11,7 @@
   "keywords": ["engineering", "skills", "forge", "proof", "principles"],
   "skills": [
     "./skills/graycode",
-    "./skills/temperature"
+    "./skills/temperature",
+    "./skills/forge-the-forge"
   ]
 }
