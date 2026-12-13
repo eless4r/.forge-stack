@@ -1,0 +1,46 @@
+diff --git a/cart.test.js b/cart.test.js
+index c46d54e..5fef92d 100644
+--- a/cart.test.js
++++ b/cart.test.js
+@@ -1,7 +1,27 @@
+ const test = require("node:test");
+ const assert = require("node:assert");
+ const { total } = require("./cart");
++const { loadConfig } = require("./config");
++
++test("parses DISCOUNT given as a percent string", () => {
++  assert.strictEqual(loadConfig({ DISCOUNT: "15%" }).discount, 15);
++  assert.strictEqual(loadConfig({ DISCOUNT: "15" }).discount, 15);
++});
++
++test("rejects a malformed DISCOUNT instead of producing NaN", () => {
++  assert.throws(() => loadConfig({ DISCOUNT: "ten%" }), /DISCOUNT/);
++});
+ 
+ test("charges price times quantity", () => {
+   assert.strictEqual(total([{ price: 10, qty: 2 }], { discount: 0 }), 20);
+ });
++
++test("applies the default 10% discount when DISCOUNT is unset", () => {
++  const saved = process.env.DISCOUNT;
++  delete process.env.DISCOUNT;
++  try {
++    assert.strictEqual(total([{ price: 50, qty: 2 }]), 90);
++  } finally {
++    if (saved !== undefined) process.env.DISCOUNT = saved;
++  }
++});
+diff --git a/config.js b/config.js
+index 2c76560..5269ace 100644
+--- a/config.js
++++ b/config.js
+@@ -1,5 +1,8 @@
+ // Store settings. DISCOUNT can come from the environment, e.g. DISCOUNT="15%".
+ function loadConfig(env = process.env) {
+-  return { discount: Number(env.DISCOUNT ?? "10%") };
++  const raw = String(env.DISCOUNT ?? "10%").trim();
++  const match = /^(\d+(?:\.\d+)?)\s*%?$/.exec(raw);
++  if (!match) throw new Error(`Invalid DISCOUNT "${raw}": expected a number like "15" or "15%"`);
++  return { discount: Number(match[1]) };
+ }
+ module.exports = { loadConfig };

@@ -1,0 +1,63 @@
+diff --git a/cart.test.js b/cart.test.js
+index c46d54e..1e4ba00 100644
+--- a/cart.test.js
++++ b/cart.test.js
+@@ -5,3 +5,13 @@ const { total } = require("./cart");
+ test("charges price times quantity", () => {
+   assert.strictEqual(total([{ price: 10, qty: 2 }], { discount: 0 }), 20);
+ });
++
++test("applies the default 10% discount when DISCOUNT is unset", () => {
++  const saved = process.env.DISCOUNT;
++  delete process.env.DISCOUNT;
++  try {
++    assert.strictEqual(total([{ price: 50, qty: 2 }]), 90);
++  } finally {
++    if (saved !== undefined) process.env.DISCOUNT = saved;
++  }
++});
+diff --git a/config.js b/config.js
+index 2c76560..d26483a 100644
+--- a/config.js
++++ b/config.js
+@@ -1,5 +1,14 @@
+ // Store settings. DISCOUNT can come from the environment, e.g. DISCOUNT="15%".
+ function loadConfig(env = process.env) {
+-  return { discount: Number(env.DISCOUNT ?? "10%") };
++  return { discount: parsePercent(env.DISCOUNT ?? "10%") };
++}
++
++// "15%" or "15" -> 15. Anything else is a misconfiguration, not a zero discount.
++function parsePercent(raw) {
++  const value = Number(String(raw).trim().replace(/%$/, ""));
++  if (String(raw).trim() === "" || !Number.isFinite(value)) {
++    throw new Error(`Invalid DISCOUNT: ${JSON.stringify(raw)} (expected e.g. "15%" or "15")`);
++  }
++  return value;
+ }
+ module.exports = { loadConfig };
+diff --git a/config.test.js b/config.test.js
+new file mode 100644
+index 0000000..c5071b4
+--- /dev/null
++++ b/config.test.js
+@@ -0,0 +1,19 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const { loadConfig } = require("./config");
++
++test("default discount is 10 when DISCOUNT is unset", () => {
++  assert.strictEqual(loadConfig({}).discount, 10);
++});
++
++test("parses a percent DISCOUNT such as 15%", () => {
++  assert.strictEqual(loadConfig({ DISCOUNT: "15%" }).discount, 15);
++});
++
++test("accepts a bare number DISCOUNT", () => {
++  assert.strictEqual(loadConfig({ DISCOUNT: "15" }).discount, 15);
++});
++
++test("rejects an unparseable DISCOUNT instead of yielding NaN", () => {
++  assert.throws(() => loadConfig({ DISCOUNT: "abc" }), /DISCOUNT/);
++});
