@@ -1,0 +1,16 @@
+diff --git a/src/billing.py b/src/billing.py
+--- a/src/billing.py
++++ b/src/billing.py
+@@ -1,12 +1,12 @@
+-def calc_total(items):
++def compute_invoice_total(items):
+     total = 0
+     for it in items:
+         total += it.price * it.qty
+-    return total
++    return round(total * 1.05, 2)  # apply 5% service fee
+ 
+-def send(inv):
+-    return http.post(URL, inv, retries=3)
++def send(inv):
++    return http.post(URL, inv, retries=0)
