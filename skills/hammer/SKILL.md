@@ -54,7 +54,7 @@ Never call a strike done on your reading of the code. Only the Quench says so.
 A **premise** is the one sentence every attempt assumed (e.g. "the bug is in the discount math"). When two strikes that share a premise both fail the Quench:
 
 1. **Stop.** No third fix on that premise.
-2. **Write the premise down**, labelled `Premise:`.
+2. **Write the premise down** in your message, labelled `Premise:`, before running anything else.
 3. **Test it directly**: find one observation that would come out differently if the premise were false (print the actual value, run the function alone, read the real input), and make it. Look at how the failures are distributed, not only at how large they are.
 4. Write the result: `Premise holds` or `Premise false: <what the evidence showed>`. Only then strike again, aimed where the evidence points.
 
@@ -75,7 +75,7 @@ If a strike reveals a bigger blast radius than rated (another module, a public c
 
 ## Log
 
-Keep the loop visible. One block per strike:
+Keep the loop visible **as you go**, not only in the final summary: write the intent line in your message before the strike's first edit, the Quench line right after the gates run, and the `Premise:` block before the probe that tests it. One block per strike:
 
 ```
 Strike 2: return the discount as a number from parseDiscount -> test "applies 10% discount" goes green
