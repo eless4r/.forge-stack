@@ -12,6 +12,7 @@
   "skills": [
     "./skills/graycode",
     "./skills/temperature",
-    "./skills/forge-the-forge"
+    "./skills/forge-the-forge",
+    "./skills/hammer"
   ]
 }
