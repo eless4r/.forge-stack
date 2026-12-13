@@ -1,0 +1,15 @@
+{
+  "name": "forge-stack",
+  "version": "0.1.0",
+  "description": "Skills for AI agents that forge software instead of mass-producing it: risk-scaled process, one verifiable strike at a time, and a real proof at the end.",
+  "author": {
+    "name": "Luiz Elessar",
+    "url": "https://github.com/eless4r"
+  },
+  "repository": "https://github.com/eless4r/.forge-stack",
+  "license": "MIT",
+  "keywords": ["engineering", "skills", "forge", "proof", "principles"],
+  "skills": [
+    "./skills/graycode"
+  ]
+}
