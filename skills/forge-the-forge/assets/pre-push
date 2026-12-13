@@ -1,0 +1,14 @@
+#!/bin/sh
+# forge-stack assay guard, installed by /forge-the-forge.
+# Assay (spike) code never leaves this machine: refuse any push that touches assay/*.
+input=$(cat)
+if printf '%s\n' "$input" | grep -Eq '(^| )refs/heads/assay/'; then
+  echo "forge: refusing to push an assay/* branch. Assay code never merges; write down what it taught you instead." >&2
+  exit 1
+fi
+# A pre-push hook that existed before the forge was moved here; it still runs.
+chained="$(dirname "$0")/pre-push.forge-chained"
+if [ -x "$chained" ]; then
+  printf '%s\n' "$input" | "$chained" "$@" || exit $?
+fi
+exit 0
