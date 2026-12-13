@@ -1,0 +1,13 @@
+{
+  "name": "forge-stack",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "test": "node --test scripts/check-frontmatter.test.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
