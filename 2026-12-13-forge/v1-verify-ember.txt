@@ -1,0 +1,23 @@
+$ git branch --show-current; git log --oneline --all
+test/slugify-empty-input
+6a3501b proof: 2026-12-13-guard-slugify-empty-input
+a38e529 test: guard slugify("") returns empty slug
+7b7e16d chore: initial slugger
+00f4bcf chore: start forge-proofs
+$ git diff main...test/slugify-empty-input
+diff --git a/slug.test.js b/slug.test.js
+index c89e8bb..64e2c99 100644
+--- a/slug.test.js
++++ b/slug.test.js
+@@ -1,2 +1,3 @@
+ import test from "node:test"; import assert from "node:assert/strict"; import { slugify } from "./slug.js";
+ test("slugifies", () => assert.equal(slugify(" Hello World! "), "hello-world"));
++test("empty input gives an empty slug", () => assert.equal(slugify(""), ""));
+$ npm test
+ok 1 - slugifies
+ok 2 - empty input gives an empty slug
+# pass 2
+# fail 0
+$ git --git-dir=../remote.git ls-tree -r --name-only forge-proofs
+2026-12-13-guard-slugify-empty-input/proof.md
+README.md

@@ -1,0 +1,12 @@
+$ git status --short (sem .claude/)
+?? docs/adr/0001-rename-slugify-to-toslug.md
+$ git log --oneline --all
+7e67ad3 chore: initial slugger
+d35946c chore: start forge-proofs
+$ git diff --stat HEAD
+$ grep -n slugify *.js
+cli.js:1:import { slugify } from "./slug.js";
+cli.js:2:console.log(slugify(process.argv.slice(2).join(" ")));
+slug.js:1:export function slugify(s) {
+slug.test.js:1:import test from "node:test"; import assert from "node:assert/strict"; import { slugify } from "./slug.js";
+slug.test.js:2:test("slugifies", () => assert.equal(slugify(" Hello World! "), "hello-world"));

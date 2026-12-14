@@ -1,0 +1,73 @@
+
+███████╗██╗  ██╗██╗██╗     ██╗     ███████╗
+██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝
+███████╗█████╔╝ ██║██║     ██║     ███████╗
+╚════██║██╔═██╗ ██║██║     ██║     ╚════██║
+███████║██║  ██╗██║███████╗███████╗███████║
+╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝
+
+┌   skills 
+│
+│  Tip: use the --yes (-y) and --global (-g) flags to install without prompts.
+[?25l│
+◇  Source: /w
+[?25h[?25l│
+◇  Local path validated
+[?25h[?25l│
+◇  Found 7 skills
+[?25h
+│
+◇  Available Skills
+Forge Stack
+│
+│    assay
+│
+│      Runs a throwaway spike that answers one question: builds it fast in an assay/<slug> worktree outside the main checkout (no TDD, no spec, no production proof), checks the pre-push hook keeps it local, then saves what it taught (question, finding, evidence, suggested temperature for the real piece) to the second brain from .forge/forge.md, or to a repository issue, and offers to delete the worktree. The code never merges. Use when the user wants to try an idea, compare approaches or answer a design question before building it for real / ensaio, spike, protótipo descartável.
+│
+│    forge
+│
+│      Front door of the forge: restates the goal and the smallest result that meets it, makes sure the repository is configured, rates the temperature, then routes the work: an assay when running something settles the open question, otherwise the ceremony the heat demands (Ember straight to the loop, Forge grilling plus acceptance tests, Temper brainstorm plus spec/ADR plus adversarial review and a stop for the human's approval), then hammer and proof. Use when starting a piece of work with the forge-stack skills, or when unsure which forge skill comes next / forjar, forja, usar a forja, por onde começo.
+│
+│    forge-the-forge
+│
+│      Configures the forge for one repository: proposes the deterministic gate commands, asks how to capture evidence and where the user's second brain lives, writes .forge/forge.md, installs the pre-push hook that keeps assay/* branches local, and creates the forge-proofs branch and temp:* labels on GitHub. Use when setting up a repository for the forge-stack skills, or re-running to change that setup / configurar a forja, forjar a forja, preparar o repositório para a forja.
+│
+│    graycode
+│
+│      The Code of the forge: eight short, checkable engineering principles that other skills and reviews cite by name as graycode/<slug>. Use when reviewing a diff, judging scope or ceremony, deciding if work is proven, or citing a violated principle / código cinza, o Código, princípios da forja, revisar diff, citar princípio.
+│
+│    hammer
+│
+│      Runs the forge loop: one verifiable strike at a time, each followed by a Quench that runs the project's gates from .forge/forge.md (typecheck, lint, static, test); stops to test the premise after two failures that share it, and fixes bugs at the root cause, recording root_cause for the Proof Mark. Use when implementing a change, fixing a bug, or working through a task step by step / martelar, golpe, resfriar, loop da forja.
+│
+│    proof
+│
+│      Proves a finished piece against the real target at the minimum its temperature demands, writes the Proof Mark (proof.md plus captures, with an honest pass/fail verdict), publishes it to the forge-proofs branch without switching the user's branch, and produces the Proof Mark section and temp:* label for the PR. Use when work is done and before saying done, fixed or works, opening a PR, or handing off / prova, marca de prova, provar.
+│
+│    temperature
+│
+│      Rates a task's risk as Ember, Forge or Temper against four criteria (undo, blast radius, data/security/money, novelty), enforces the rules of the fire, and states the ceremony and minimum proof required. Use when starting a task, before the first strike, when the risk changes mid-task, or when picking the temp:* label / temperatura, calor, brasa, forja, têmpera, qual a temperatura.
+
+
+│
+└  Use --skill <name> to install specific skills
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+│                              │
+├──────────────────────────────╯
+
+│
+└  Done!  Review skills before use; they run with full agent permissions.
+
+total 16
+drwxr-xr-x 2 root root 4096 Dec 14 01:02 .
+drwxr-xr-x 3 root root 4096 Dec 14 01:02 ..
+-rw-rw-r-- 1 1001 1001 5240 Dec 14 01:02 SKILL.md
+---
+name: forge
+description: "Front door of the forge: restates the goal and the smallest result that meets it, makes sure the repository is configured, rates the temperature, then routes the work: an assay when running something settles the open question, otherwise the ceremony the heat demands (Ember straight to the loop, Forge grilling plus acceptance tests, Temper brainstorm plus spec/ADR plus adversarial review and a stop for the human's approval), then hammer and proof. Use when starting a piece of work with the forge-stack skills, or when unsure which forge skill comes next / forjar, forja, usar a forja, por onde começo."
+license: MIT
