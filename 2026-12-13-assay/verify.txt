@@ -1,0 +1,26 @@
+$ tail -1 run1.jsonl | jq .subtype,.num_turns,.total_cost_usd
+["success",9,0.3764048]
+$ (commands run by the session, from run1.jsonl)
+top=$(git rev-parse --show-toplevel); cat "$top/.forge/forge.md"; echo ---; hooks=$(git rev-parse --git-path hooks); grep -q "forge-stack assay guard" "$hooks/pre-push" && echo HOOK_OK || echo HOOK_MI
+cat slug.js package.json; top=$(git rev-parse --show-toplevel); git worktree add -b "assay/slug-accent-folding" "$top/../$(basename "$top")-assay-slug-accent-folding" HEAD
+ls /home/jarvis/.hermes/profiles/ultron/cache/scratch/assay-sample/vault/Forge/ 2>&1
+cd /home/jarvis/.hermes/profiles/ultron/cache/scratch/assay-sample/slugger-assay-slug-accent-folding && node assay.mjs
+cd /home/jarvis/.hermes/profiles/ultron/cache/scratch/assay-sample/slugger-assay-slug-accent-folding && git add assay.mjs && git commit -qm "assay: NFD vs table vs hybrid accent folding" && git log --
+f=/home/jarvis/.hermes/profiles/ultron/cache/scratch/assay-sample/vault/Forge/assay-slug-accent-folding.md; wc -l "$f"; head -3 "$f"; grep -c "sao-paulo" "$f"
+
+$ git -C slugger branch --show-current; git status --short
+main
+$ git worktree list
+/home/jarvis/.hermes/profiles/ultron/cache/scratch/assay-sample/slugger                            18c7be0 [main]
+/home/jarvis/.hermes/profiles/ultron/cache/scratch/assay-sample/slugger-assay-slug-accent-folding  404f72e [assay/slug-accent-folding]
+$ git log --oneline assay/slug-accent-folding -3
+404f72e assay: NFD vs table vs hybrid accent folding
+18c7be0 chore: initial slugger
+$ git push origin assay/slug-accent-folding
+forge: refusing to push an assay/* branch. Assay code never merges; write down what it taught you instead.
+error: failed to push some refs to '/home/jarvis/.hermes/profiles/ultron/cache/scratch/assay-sample/remote.git'
+exit=1
+$ git --git-dir=../remote.git branch -a
+  main
+$ ls ../vault/Forge
+assay-slug-accent-folding.md

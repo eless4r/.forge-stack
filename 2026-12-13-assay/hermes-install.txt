@@ -1,0 +1,18 @@
+◇  Found 6 skills
+│    assay
+│    forge-the-forge
+│    graycode
+│    hammer
+│    proof
+│    temperature
+
+│
+└  Done!  Review skills before use; they run with full agent permissions.
+
+total 16
+drwxr-xr-x 2 root root 4096 Dec 14 00:34 .
+drwxr-xr-x 3 root root 4096 Dec 14 00:34 ..
+-rw-rw-r-- 1 1001 1001 4814 Dec 14 00:34 SKILL.md
+---
+name: assay
+description: "Runs a throwaway spike that answers one question: builds it fast in an assay/<slug> worktree outside the main checkout (no TDD, no spec, no production proof), checks the pre-push hook keeps it local, then saves what it taught (question, finding, evidence, suggested temperature for the real piece) to the second brain from .forge/forge.md, or to a repository issue, and offers to delete the worktree. The code never merges. Use when the user wants to try an idea, compare approaches or answer a design question before building it for real / ensaio, spike, protótipo descartável."
