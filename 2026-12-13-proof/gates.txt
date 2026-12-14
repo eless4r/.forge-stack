@@ -1,0 +1,164 @@
+v22.23.5
+
+> forge-stack@0.1.0 check-frontmatter
+> node scripts/check-frontmatter.mjs
+
+All SKILL.md frontmatter checks pass.
+
+> forge-stack@0.1.0 test
+> node --test scripts/check-frontmatter.test.mjs scripts/pre-push-hook.test.mjs
+
+TAP version 13
+# skills/demo/SKILL.md: no frontmatter block
+# skills/demo/SKILL.md: Nested mappings are not allowed in compact mappings at line 2, column 14:
+# skills/demo/SKILL.md: name `other` does not match directory `demo`
+# skills/demo/SKILL.md: missing `description`
+# skills/demo/SKILL.md: license must be "MIT"
+# skills/demo/SKILL.md: metadata.forged_from must be a non-empty list
+# skills/demo/SKILL.md: metadata.forged_from[0].repo must be owner/repo
+# skills/demo/SKILL.md: metadata.forged_from[0].path must be non-empty
+# skills/demo/SKILL.md: metadata.forged_from[0].commit must be a 40-char hex SHA
+# .claude-plugin/plugin.json: missing entry for ./skills/demo
+# .claude-plugin/plugin.json: entry ./skills/ghost has no SKILL.md
+# Subtest: check-frontmatter
+    # Subtest: passes for a valid skill and matching plugin.json
+    ok 1 - passes for a valid skill and matching plugin.json
+      ---
+      duration_ms: 55.212111
+      type: 'test'
+      ...
+    # Subtest: fails on missing frontmatter block
+    ok 2 - fails on missing frontmatter block
+      ---
+      duration_ms: 43.887365
+      type: 'test'
+      ...
+    # Subtest: fails on strict YAML parse error (unquoted colon)
+    ok 3 - fails on strict YAML parse error (unquoted colon)
+      ---
+      duration_ms: 43.695716
+      type: 'test'
+      ...
+    # Subtest: fails on name mismatch with directory
+    ok 4 - fails on name mismatch with directory
+      ---
+      duration_ms: 43.514713
+      type: 'test'
+      ...
+    # Subtest: fails on empty description
+    ok 5 - fails on empty description
+      ---
+      duration_ms: 43.381631
+      type: 'test'
+      ...
+    # Subtest: fails on non-MIT license
+    ok 6 - fails on non-MIT license
+      ---
+      duration_ms: 44.9971
+      type: 'test'
+      ...
+    # Subtest: fails on missing metadata.forged_from
+    ok 7 - fails on missing metadata.forged_from
+      ---
+      duration_ms: 43.06946
+      type: 'test'
+      ...
+    # Subtest: fails on invalid forged_from.repo
+    ok 8 - fails on invalid forged_from.repo
+      ---
+      duration_ms: 42.786242
+      type: 'test'
+      ...
+    # Subtest: fails on empty forged_from.path
+    ok 9 - fails on empty forged_from.path
+      ---
+      duration_ms: 47.781154
+      type: 'test'
+      ...
+    # Subtest: fails on short forged_from.commit
+    ok 10 - fails on short forged_from.commit
+      ---
+      duration_ms: 47.729455
+      type: 'test'
+      ...
+    # Subtest: fails on skill missing from plugin.json
+    ok 11 - fails on skill missing from plugin.json
+      ---
+      duration_ms: 44.689636
+      type: 'test'
+      ...
+    # Subtest: fails on stale entry in plugin.json
+    ok 12 - fails on stale entry in plugin.json
+      ---
+      duration_ms: 43.974987
+      type: 'test'
+      ...
+    1..12
+ok 1 - check-frontmatter
+  ---
+  duration_ms: 546.214776
+  type: 'suite'
+  ...
+# Subtest: forge-the-forge pre-push hook
+    # Subtest: refuses to push an assay/* branch
+    ok 1 - refuses to push an assay/* branch
+      ---
+      duration_ms: 9.727505
+      type: 'test'
+      ...
+    # Subtest: refuses a local branch pushed to an assay/* name
+    ok 2 - refuses a local branch pushed to an assay/* name
+      ---
+      duration_ms: 4.552983
+      type: 'test'
+      ...
+    # Subtest: lets other branches through and runs a chained hook with the same stdin
+    ok 3 - lets other branches through and runs a chained hook with the same stdin
+      ---
+      duration_ms: 16.276212
+      type: 'test'
+      ...
+    # Subtest: propagates a failing chained hook
+    ok 4 - propagates a failing chained hook
+      ---
+      duration_ms: 6.865275
+      type: 'test'
+      ...
+    1..4
+ok 2 - forge-the-forge pre-push hook
+  ---
+  duration_ms: 38.119527
+  type: 'suite'
+  ...
+1..2
+# tests 16
+# suites 2
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589.530248
+Validating plugin manifest: /home/jarvis/projetos/forge-stack/.worktrees/fs-06-proof/.claude-plugin/plugin.json
+
+Plugin directory checks for /home/jarvis/projetos/forge-stack/.worktrees/fs-06-proof. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /home/jarvis/projetos/forge-stack/.worktrees/fs-06-proof/README.md: This README has no line that installs "forge-stack" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install forge-stack --marketplace <owner>/<repo>
+
+✔ Validation passed

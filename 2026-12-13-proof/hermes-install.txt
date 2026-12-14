@@ -1,0 +1,15 @@
+◇  Found 5 skills
+│      Configures the forge for one repository: proposes the deterministic gate commands, asks how to capture evidence and where the user's second brain lives, writes .forge/forge.md, installs the pre-push hook that keeps assay/* branches local, and creates the forge-proofs branch and temp:* labels on GitHub. Use when setting up a repository for the forge-stack skills, or re-running to change that setup / configurar a forja, forjar a forja, preparar o repositório para a forja.
+│    hammer
+│      Runs the forge loop: one verifiable strike at a time, each followed by a Quench that runs the project's gates from .forge/forge.md (typecheck, lint, static, test); stops to test the premise after two failures that share it, and fixes bugs at the root cause, recording root_cause for the Proof Mark. Use when implementing a change, fixing a bug, or working through a task step by step / martelar, golpe, resfriar, loop da forja.
+│    proof
+│      Proves a finished piece against the real target at the minimum its temperature demands, writes the Proof Mark (proof.md plus captures, with an honest pass/fail verdict), publishes it to the forge-proofs branch without switching the user's branch, and produces the Proof Mark section and temp:* label for the PR. Use when work is done and before saying done, fixed or works, opening a PR, or handing off / prova, marca de prova, provar.
+│      Rates a task's risk as Ember, Forge or Temper against four criteria (undo, blast radius, data/security/money, novelty), enforces the rules of the fire, and states the ceremony and minimum proof required. Use when starting a task, before the first strike, when the risk changes mid-task, or when picking the temp:* label / temperatura, calor, brasa, forja, têmpera, qual a temperatura.
+
+│
+└  Done!  Review skills before use; they run with full agent permissions.
+
+total 16
+drwxr-xr-x 2 root root 4096 Dec 14 00:03 .
+drwxr-xr-x 3 root root 4096 Dec 14 00:03 ..
+-rw-r--r-- 1 root root 6604 Dec 14 00:03 SKILL.md

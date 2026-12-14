@@ -1,0 +1,14 @@
+$ git branch --show-current
+feat/slugify-max
+$ git status --short
+$ git worktree list
+/home/jarvis/.hermes/profiles/ultron/cache/scratch/fs06-sample/work  cc06770 [feat/slugify-max]
+$ git --git-dir=../remote.git log --oneline forge-proofs
+8d1130d proof: 2026-12-13-slug-cli-max-flag
+71d1ab8 chore: start forge-proofs
+$ git --git-dir=../remote.git ls-tree -r --name-only forge-proofs
+2026-12-13-slug-cli-max-flag/proof.md
+README.md
+$ git --git-dir=../remote.git log --oneline feat/slugify-max
+cc06770 feat: --max truncates the slug
+faa30dd chore: initial slugger
