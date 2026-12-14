@@ -14,6 +14,7 @@
     "./skills/temperature",
     "./skills/forge-the-forge",
     "./skills/hammer",
-    "./skills/proof"
+    "./skills/proof",
+    "./skills/assay"
   ]
 }
