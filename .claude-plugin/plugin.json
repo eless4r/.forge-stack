@@ -13,6 +13,7 @@
     "./skills/graycode",
     "./skills/temperature",
     "./skills/forge-the-forge",
-    "./skills/hammer"
+    "./skills/hammer",
+    "./skills/proof"
   ]
 }
