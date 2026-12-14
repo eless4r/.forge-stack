@@ -15,6 +15,7 @@
     "./skills/forge-the-forge",
     "./skills/hammer",
     "./skills/proof",
-    "./skills/assay"
+    "./skills/assay",
+    "./skills/forge"
   ]
 }
