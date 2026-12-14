@@ -42,7 +42,15 @@ Run the `temperature` skill on the smallest result and show its block. If the ra
 
 If a question decides the build and **running something settles it faster than arguing about it** (does this library do X, which of two layouts reads better, how slow is this query), route to `assay`. Say the question in one line and stop: the assay's learning sets the temperature of the real piece, so run `/forge` again with it.
 
-Otherwise, go on to the ceremony.
+Either way, show the route now, before the next skill runs, so the user can correct it:
+
+```
+Goal: <one line>
+Smallest result: <one line>
+Temperature: <Ember | Forge | Temper>   label: temp:<...>
+Route: assay | <ceremony steps> -> hammer -> proof
+Optional skills used: <names> | none (did the steps by hand)
+```
 
 ## 5. Ceremony by temperature
 
@@ -66,15 +74,3 @@ The external skills named below are **optional**: use one if it is installed in 
 Hand over to `hammer` with the goal, the temperature and, at Forge, the acceptance tests. When `hammer` is done, `proof` stamps the Proof Mark. Nothing is "done" before the proof (`graycode/no-proof-no-loot`).
 
 If the heat rises in the middle (`hammer` will say so), the new temperature's ceremony applies from that point: at Temper, stop for approval before the next strike.
-
-## Route
-
-After step 4, show the route in one block so the user can correct it before you go on:
-
-```
-Goal: <one line>
-Smallest result: <one line>
-Temperature: <Ember | Forge | Temper>   label: temp:<...>
-Route: assay | <ceremony steps> -> hammer -> proof
-Optional skills used: <names> | none (did the steps by hand)
-```
