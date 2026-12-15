@@ -14,7 +14,7 @@ metadata:
 
 Set up the forge once per repository. The result is `.forge/forge.md`, read by `hammer`, `proof` and `assay`, plus a local git hook and, on GitHub, a proofs branch and three labels.
 
-Detection only **proposes**; the human confirms every value (`graycode/deterministic-gates-first`: a gate nobody confirmed is a guess). Reply in the user's language. Ask questions in small batches, each with your proposal as the default, so a plain "ok" accepts it.
+Detection only **proposes**; the human confirms every value (`graycode/deterministic-gates-first`: a gate nobody confirmed is a guess). Reply in the user's language. Ask questions in small batches, each with your proposal as the default, so a plain "ok" accepts it. Never answer your own questions, and stop when there is no human present.
 
 ## 0. Read what is already there
 
@@ -69,7 +69,7 @@ Write the answers under `## Automations` in the body of `.forge/forge.md`. Skip 
 
 ## 6. Write `.forge/forge.md`
 
-Show the full file and write it after the human's "ok". Strings in double quotes, `null` unquoted:
+Show the full file and write it after the human's "ok". Never write the file without the human's response. Strings in double quotes, `null` unquoted:
 
 ```markdown
 ---
